@@ -5,36 +5,30 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 
-import com.vaadin.addon.charts.Chart;
-import com.vaadin.addon.charts.model.DataSeries;
-import com.vaadin.addon.charts.model.DataSeriesItem;
-import com.vaadin.addon.charts.model.HorizontalAlign;
-import com.vaadin.addon.charts.model.Legend;
-import com.vaadin.addon.charts.model.VerticalAlign;
 import sample.vaadin.demo.dashboard.DashboardUI;
 import sample.vaadin.demo.dashboard.domain.Movie;
 import sample.vaadin.demo.dashboard.domain.MovieRevenue;
-import com.vaadin.event.ShortcutAction.KeyCode;
-import com.vaadin.event.ShortcutListener;
-import com.vaadin.navigator.View;
-import com.vaadin.navigator.ViewChangeListener.ViewChangeEvent;
-import com.vaadin.server.Responsive;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Button.ClickEvent;
-import com.vaadin.ui.Button.ClickListener;
-import com.vaadin.ui.ComboBox;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.CssLayout;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.VerticalLayout;
-import com.vaadin.ui.themes.ValoTheme;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.flow.component.charts.Chart;
+import com.vaadin.featurepack.ui.ValoTheme;
+import com.vaadin.featurepack.ui.VerticalLayout;
+import com.vaadin.flow.component.Component;
+import com.vaadin.featurepack.event.ShortcutAction;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.ClickEvent;
+import com.vaadin.flow.component.charts.model.DataSeriesItem;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.charts.model.Legend;
+import com.vaadin.featurepack.ui.HorizontalLayout;
+import com.vaadin.flow.component.charts.model.DataSeries;
+import com.vaadin.featurepack.ui.Label;
+import com.vaadin.featurepack.event.ShortcutListener;
 
 @SuppressWarnings("serial")
 public class SalesView extends VerticalLayout implements View {
 
     private final Chart timeline;
-    private ComboBox<Movie> movieSelect;
+    private com.vaadin.modernization.component.Vaadin8ComboBox<Movie> movieSelect;
     private Collection<Movie> movies;
 
     public SalesView() {
@@ -43,10 +37,10 @@ public class SalesView extends VerticalLayout implements View {
         setMargin(false);
         setSpacing(false);
 
-        addComponent(buildHeader());
+        add(buildHeader());
 
         timeline = buildTimeline();
-        addComponent(timeline);
+        add(timeline);
         setExpandRatio(timeline, 1);
 
         initMovieSelect();
@@ -66,13 +60,13 @@ public class SalesView extends VerticalLayout implements View {
     private Component buildHeader() {
         HorizontalLayout header = new HorizontalLayout();
         header.addStyleName("viewheader");
-        Responsive.makeResponsive(header);
+        Responsive.makeResponsive(header);/* Auto-migration: Commented out. */
 
         Label titleLabel = new Label("Revenue by Movie");
         titleLabel.setSizeUndefined();
         titleLabel.addStyleName(ValoTheme.LABEL_H1);
         titleLabel.addStyleName(ValoTheme.LABEL_NO_MARGIN);
-        header.addComponents(titleLabel, buildToolbar());
+        header.add(titleLabel, buildToolbar());
 
         return header;
     }
@@ -81,10 +75,10 @@ public class SalesView extends VerticalLayout implements View {
         HorizontalLayout toolbar = new HorizontalLayout();
         toolbar.addStyleName("toolbar");
 
-        movieSelect = new ComboBox<>();
+        movieSelect = new com.vaadin.modernization.component.Vaadin8ComboBox<>();
         movieSelect.setItemCaptionGenerator(Movie::getTitle);
         movieSelect.addShortcutListener(
-                new ShortcutListener("Add", KeyCode.ENTER, null) {
+                new ShortcutListener("Add", ShortcutAction.KeyCode.ENTER, null) {
                     @Override
                     public void handleAction(final Object sender,
                             final Object target) {
@@ -96,29 +90,29 @@ public class SalesView extends VerticalLayout implements View {
         add.setEnabled(false);
         add.addStyleName(ValoTheme.BUTTON_PRIMARY);
 
-        CssLayout group = new CssLayout(movieSelect, add);
+        Div group = new Div(movieSelect, add);
         group.addStyleName(ValoTheme.LAYOUT_COMPONENT_GROUP);
-        toolbar.addComponent(group);
+        toolbar.add(group);
 
-        movieSelect.addSelectionListener(
+        movieSelect.addValueChangeListener(
                 event -> add.setEnabled(event.getValue() != null));
 
         final Button clear = new Button("Clear");
         clear.addStyleName("clearbutton");
-        clear.addClickListener(new ClickListener() {
+        clear.addClickListener(new ComponentEventListener<ClickEvent<Button>>() {
             @Override
-            public void buttonClick(final ClickEvent event) {
+            public void buttonClick(final ClickEvent<Button> event) {
                 timeline.getConfiguration().setSeries(new ArrayList<>());
                 timeline.drawChart();
                 initMovieSelect();
                 clear.setEnabled(false);
             }
         });
-        toolbar.addComponent(clear);
+        toolbar.add(clear);
 
-        add.addClickListener(new ClickListener() {
+        add.addClickListener(new ComponentEventListener<ClickEvent<Button>>() {
             @Override
-            public void buttonClick(final ClickEvent event) {
+            public void buttonClick(final ClickEvent<Button> event) {
                 addDataSet(movieSelect.getValue());
                 clear.setEnabled(true);
             }

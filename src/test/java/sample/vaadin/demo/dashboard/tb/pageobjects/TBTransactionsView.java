@@ -9,14 +9,9 @@ import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import com.vaadin.testbench.BrowserTestBase;
 
-import com.vaadin.testbench.TestBenchElement;
-import com.vaadin.testbench.TestBenchTestCase;
-import com.vaadin.testbench.elements.GridElement;
-import com.vaadin.testbench.elements.TableElement;
-import com.vaadin.testbench.elements.TextFieldElement;
-
-public class TBTransactionsView extends TestBenchTestCase {
+public class TBTransactionsView extends BrowserTestBase {
 
     public TBTransactionsView(WebDriver driver) {
         setDriver(driver);

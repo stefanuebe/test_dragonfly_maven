@@ -8,10 +8,9 @@ import java.util.List;
 
 import sample.vaadin.demo.dashboard.DashboardUI;
 import sample.vaadin.demo.dashboard.domain.MovieRevenue;
-import com.vaadin.ui.themes.ValoTheme;
-import com.vaadin.v7.data.Property;
-import com.vaadin.v7.data.util.BeanItemContainer;
-import com.vaadin.v7.ui.Table;
+import com.vaadin.featurepack.data.Property;
+import com.vaadin.featurepack.ui.Table;
+import com.vaadin.featurepack.data.util.BeanItemContainer;
 
 @SuppressWarnings("serial")
 public final class TopTenMoviesTable extends Table {

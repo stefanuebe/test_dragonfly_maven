@@ -5,24 +5,21 @@ import sample.vaadin.demo.dashboard.view.reports.ReportsView;
 import sample.vaadin.demo.dashboard.view.sales.SalesView;
 import sample.vaadin.demo.dashboard.view.schedule.ScheduleView;
 import sample.vaadin.demo.dashboard.view.transactions.TransactionsView;
-import com.vaadin.navigator.View;
-import com.vaadin.server.FontAwesome;
-import com.vaadin.server.Resource;
 
 public enum DashboardViewType {
-    DASHBOARD("dashboard", DashboardView.class, FontAwesome.HOME, true), SALES(
-            "sales", SalesView.class, FontAwesome.BAR_CHART_O, false), TRANSACTIONS(
-            "transactions", TransactionsView.class, FontAwesome.TABLE, false), REPORTS(
-            "reports", ReportsView.class, FontAwesome.FILE_TEXT_O, true), SCHEDULE(
-            "schedule", ScheduleView.class, FontAwesome.CALENDAR_O, false);
+    DASHBOARD("dashboard", DashboardView.class, com.vaadin.featurepack.ui.FontAwesome.HOME, true), SALES(
+            "sales", SalesView.class, com.vaadin.featurepack.ui.FontAwesome.BAR_CHART_O, false), TRANSACTIONS(
+            "transactions", TransactionsView.class, com.vaadin.featurepack.ui.FontAwesome.TABLE, false), REPORTS(
+            "reports", ReportsView.class, com.vaadin.featurepack.ui.FontAwesome.FILE_TEXT_O, true), SCHEDULE(
+            "schedule", ScheduleView.class, com.vaadin.featurepack.ui.FontAwesome.CALENDAR_O, false);
 
     private final String viewName;
     private final Class<? extends View> viewClass;
-    private final Resource icon;
+    private final com.vaadin.featurepack.server.Resource icon;
     private final boolean stateful;
 
     private DashboardViewType(final String viewName,
-            final Class<? extends View> viewClass, final Resource icon,
+            final Class<? extends View> viewClass, final com.vaadin.featurepack.server.Resource icon,
             final boolean stateful) {
         this.viewName = viewName;
         this.viewClass = viewClass;
@@ -42,7 +39,7 @@ public enum DashboardViewType {
         return viewClass;
     }
 
-    public Resource getIcon() {
+    public com.vaadin.featurepack.server.Resource getIcon() {
         return icon;
     }
 

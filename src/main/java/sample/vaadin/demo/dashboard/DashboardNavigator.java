@@ -7,12 +7,8 @@ import sample.vaadin.demo.dashboard.event.DashboardEvent.CloseOpenWindowsEvent;
 import sample.vaadin.demo.dashboard.event.DashboardEvent.PostViewChangeEvent;
 import sample.vaadin.demo.dashboard.event.DashboardEventBus;
 import sample.vaadin.demo.dashboard.view.DashboardViewType;
-import com.vaadin.navigator.Navigator;
-import com.vaadin.navigator.View;
-import com.vaadin.navigator.ViewChangeListener;
-import com.vaadin.navigator.ViewProvider;
-import com.vaadin.ui.ComponentContainer;
-import com.vaadin.ui.UI;
+import com.vaadin.flow.component.UI;
+import com.vaadin.featurepack.ui.ComponentContainer;
 
 @SuppressWarnings("serial")
 public class DashboardNavigator extends Navigator {

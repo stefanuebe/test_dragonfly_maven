@@ -6,22 +6,21 @@ import java.text.SimpleDateFormat;
 import java.util.Collection;
 
 import sample.vaadin.demo.dashboard.domain.Transaction;
-import com.vaadin.shared.ui.ContentMode;
-import com.vaadin.ui.CssLayout;
-import com.vaadin.ui.Label;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.featurepack.ui.Label;
 
 @SuppressWarnings("serial")
-public class TransactionsListing extends CssLayout {
+public class TransactionsListing extends Div {
 
     private final DateFormat df = new SimpleDateFormat("MM/dd/yyyy hh:mm:ss a");
 
     public TransactionsListing(final Collection<Transaction> transactions) {
-        addComponent(new Label("<strong>Selected transactions</strong>",
+        add(new Label("<strong>Selected transactions</strong>",
                 ContentMode.HTML));
 
         if (transactions != null) {
             for (Transaction transaction : transactions) {
-                CssLayout transationLayout = new CssLayout();
+                Div transationLayout = new Div();
                 transationLayout.addStyleName("transaction");
 
                 Label content = new Label(df.format((transaction.getTime()))
@@ -30,12 +29,12 @@ public class TransactionsListing extends CssLayout {
                 content.setSizeUndefined();
                 content.setContentMode(ContentMode.HTML);
                 content.addStyleName("time");
-                transationLayout.addComponent(content);
+                transationLayout.add(content);
 
                 content = new Label(transaction.getTitle());
                 content.setSizeUndefined();
                 content.addStyleName("movie-title");
-                transationLayout.addComponent(content);
+                transationLayout.add(content);
 
                 content = new Label("Seats: "
                         + transaction.getSeats()
@@ -45,9 +44,9 @@ public class TransactionsListing extends CssLayout {
                                 .getPrice()), ContentMode.HTML);
                 content.setSizeUndefined();
                 content.addStyleName("seats");
-                transationLayout.addComponent(content);
+                transationLayout.add(content);
 
-                addComponent(transationLayout);
+                add(transationLayout);
             }
 
         }

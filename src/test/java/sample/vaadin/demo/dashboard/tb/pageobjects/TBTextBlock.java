@@ -4,14 +4,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import com.vaadin.testbench.BrowserTestBase;
 
-import com.vaadin.testbench.TestBenchElement;
-import com.vaadin.testbench.TestBenchTestCase;
-import com.vaadin.testbench.elements.ButtonElement;
-import com.vaadin.testbench.elements.LabelElement;
-import com.vaadin.testbench.elements.RichTextAreaElement;
-
-public class TBTextBlock extends TestBenchTestCase {
+public class TBTextBlock extends BrowserTestBase {
 
     private final TestBenchElement scope;
 

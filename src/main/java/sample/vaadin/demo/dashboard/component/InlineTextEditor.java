@@ -1,14 +1,13 @@
 package sample.vaadin.demo.dashboard.component;
 
-import com.vaadin.server.FontAwesome;
-import com.vaadin.shared.ui.ContentMode;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.CssLayout;
-import com.vaadin.ui.CustomComponent;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.RichTextArea;
-import com.vaadin.ui.themes.ValoTheme;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.richtexteditor.RichTextEditor;
+import com.vaadin.flow.component.Unit;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.featurepack.ui.FontAwesome;
+import com.vaadin.featurepack.ui.Label;
+import com.vaadin.featurepack.ui.CustomComponent;
 
 @SuppressWarnings("serial")
 public class InlineTextEditor extends CustomComponent {
@@ -41,10 +40,10 @@ public class InlineTextEditor extends CustomComponent {
         editButton.addStyleName(ValoTheme.BUTTON_ICON_ONLY);
         editButton.addClickListener(event -> setCompositionRoot(editor));
 
-        CssLayout result = new CssLayout(text, editButton);
+        Div result = new Div(text, editButton);
         result.addStyleName("text-editor");
         result.setSizeFull();
-        result.addLayoutClickListener(event -> {
+        result.addClickListener(event -> {
             if (event.getChildComponent() == text && event.isDoubleClick()) {
                 setCompositionRoot(editor);
             }
@@ -53,10 +52,10 @@ public class InlineTextEditor extends CustomComponent {
     }
 
     private Component buildEditor(final String initialValue) {
-        final RichTextArea rta = new RichTextArea(initialValue);
+        final RichTextEditor rta = new RichTextEditor(initialValue);
         rta.addValueChangeListener(event -> text.setValue(event.getValue()));
         rta.setWidth(100.0f, Unit.PERCENTAGE);
-        rta.addAttachListener(event -> {
+        rta.addLegacyAttachListener(event -> {
             rta.focus();
             rta.selectAll();
         });
@@ -67,7 +66,7 @@ public class InlineTextEditor extends CustomComponent {
         save.addStyleName(ValoTheme.BUTTON_SMALL);
         save.addClickListener(event -> setCompositionRoot(readOnly));
 
-        CssLayout result = new CssLayout(rta, save);
+        Div result = new Div(rta, save);
         result.addStyleName("edit");
         result.setSizeFull();
         return result;

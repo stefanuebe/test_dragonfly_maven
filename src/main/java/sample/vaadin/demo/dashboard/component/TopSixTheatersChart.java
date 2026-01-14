@@ -3,15 +3,13 @@ package sample.vaadin.demo.dashboard.component;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.vaadin.addon.charts.Chart;
-import com.vaadin.addon.charts.model.ChartType;
-import com.vaadin.addon.charts.model.Credits;
-import com.vaadin.addon.charts.model.DataSeries;
-import com.vaadin.addon.charts.model.DataSeriesItem;
-import com.vaadin.addon.charts.model.PlotOptionsPie;
 import sample.vaadin.demo.dashboard.DashboardUI;
 import sample.vaadin.demo.dashboard.data.dummy.DummyDataGenerator;
 import sample.vaadin.demo.dashboard.domain.Movie;
+import com.vaadin.flow.component.charts.model.DataSeriesItem;
+import com.vaadin.flow.component.charts.Chart;
+import com.vaadin.flow.component.charts.model.PlotOptionsPie;
+import com.vaadin.flow.component.charts.model.DataSeries;
 
 @SuppressWarnings("serial")
 public class TopSixTheatersChart extends Chart {

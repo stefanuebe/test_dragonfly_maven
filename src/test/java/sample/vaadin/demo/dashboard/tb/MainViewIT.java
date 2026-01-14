@@ -8,9 +8,9 @@ import org.junit.Test;
 import sample.vaadin.demo.dashboard.tb.pageobjects.TBLoginView;
 import sample.vaadin.demo.dashboard.tb.pageobjects.TBMainView;
 import sample.vaadin.demo.dashboard.tb.pageobjects.TBProfileWindow;
-import com.vaadin.testbench.TestBenchTestCase;
+import com.vaadin.testbench.BrowserTestBase;
 
-public class MainViewIT extends TestBenchTestCase {
+public class MainViewIT extends BrowserTestBase {
 
     private TBLoginView loginView;
     private TBMainView mainView;

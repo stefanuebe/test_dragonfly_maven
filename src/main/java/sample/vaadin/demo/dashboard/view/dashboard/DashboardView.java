@@ -15,30 +15,29 @@ import sample.vaadin.demo.dashboard.event.DashboardEvent.CloseOpenWindowsEvent;
 import sample.vaadin.demo.dashboard.event.DashboardEvent.NotificationsCountUpdatedEvent;
 import sample.vaadin.demo.dashboard.event.DashboardEventBus;
 import sample.vaadin.demo.dashboard.view.dashboard.DashboardEdit.DashboardEditListener;
-import com.vaadin.event.LayoutEvents.LayoutClickEvent;
-import com.vaadin.event.LayoutEvents.LayoutClickListener;
-import com.vaadin.event.ShortcutAction.KeyCode;
-import com.vaadin.navigator.View;
-import com.vaadin.navigator.ViewChangeListener.ViewChangeEvent;
-import com.vaadin.server.FontAwesome;
-import com.vaadin.server.Responsive;
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Button.ClickEvent;
-import com.vaadin.ui.Button.ClickListener;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.CssLayout;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.MenuBar;
-import com.vaadin.ui.MenuBar.Command;
-import com.vaadin.ui.MenuBar.MenuItem;
-import com.vaadin.ui.Notification;
-import com.vaadin.ui.Panel;
-import com.vaadin.ui.TextArea;
-import com.vaadin.ui.VerticalLayout;
-import com.vaadin.ui.Window;
-import com.vaadin.ui.themes.ValoTheme;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.featurepack.ui.FMenuBar.MenuItem;
+import com.vaadin.featurepack.ui.Alignment;
+import com.vaadin.featurepack.ui.ValoTheme;
+import com.vaadin.featurepack.ui.VerticalLayout;
+import com.vaadin.flow.component.Component;
+import com.vaadin.featurepack.event.ShortcutAction;
+import com.vaadin.featurepack.ui.Panel;
+import com.vaadin.flow.component.textfield.TextArea;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.ClickEvent;
+import com.vaadin.featurepack.ui.FontAwesome;
+import com.vaadin.featurepack.ui.FMenuBar.Command;
+import com.vaadin.featurepack.event.LayoutEvents.LayoutClickEvent;
+import com.vaadin.featurepack.event.LayoutEvents.LayoutClickListener;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.featurepack.event.LayoutEvents;
+import com.vaadin.featurepack.util.V8Utils;
+import com.vaadin.flow.component.Unit;
+import com.vaadin.featurepack.ui.FMenuBar;
+import com.vaadin.featurepack.ui.HorizontalLayout;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.featurepack.ui.Label;
 
 @SuppressWarnings("serial")
 public final class DashboardView extends Panel implements View,
@@ -49,9 +48,9 @@ public final class DashboardView extends Panel implements View,
 
     private Label titleLabel;
     private NotificationsButton notificationsButton;
-    private CssLayout dashboardPanels;
+    private Div dashboardPanels;
     private final VerticalLayout root;
-    private Window notificationsWindow;
+    private Dialog notificationsWindow;
 
     public DashboardView() {
         addStyleName(ValoTheme.PANEL_BORDERLESS);
@@ -63,14 +62,14 @@ public final class DashboardView extends Panel implements View,
         root.setSpacing(false);
         root.addStyleName("dashboard-view");
         setContent(root);
-        Responsive.makeResponsive(root);
+        Responsive.makeResponsive(root);/* Auto-migration: Commented out. */
 
-        root.addComponent(buildHeader());
+        root.add(buildHeader());
 
-        root.addComponent(buildSparklines());
+        root.add(buildSparklines());
 
         Component content = buildContent();
-        root.addComponent(content);
+        root.add(content);
         root.setExpandRatio(content, 1);
 
         // All the open sub-windows should be closed whenever the root layout
@@ -84,26 +83,26 @@ public final class DashboardView extends Panel implements View,
     }
 
     private Component buildSparklines() {
-        CssLayout sparks = new CssLayout();
+        Div sparks = new Div();
         sparks.addStyleName("sparks");
         sparks.setWidth("100%");
-        Responsive.makeResponsive(sparks);
+        Responsive.makeResponsive(sparks);/* Auto-migration: Commented out. */
 
         SparklineChart s = new SparklineChart("Traffic", "K", "",
                 DummyDataGenerator.chartColors[0], 22, 20, 80);
-        sparks.addComponent(s);
+        sparks.add(s);
 
         s = new SparklineChart("Revenue / Day", "M", "$",
                 DummyDataGenerator.chartColors[2], 8, 89, 150);
-        sparks.addComponent(s);
+        sparks.add(s);
 
         s = new SparklineChart("Checkout Time", "s", "",
                 DummyDataGenerator.chartColors[3], 10, 30, 120);
-        sparks.addComponent(s);
+        sparks.add(s);
 
         s = new SparklineChart("Theater Fill Rate", "%", "",
                 DummyDataGenerator.chartColors[5], 50, 34, 100);
-        sparks.addComponent(s);
+        sparks.add(s);
 
         return sparks;
     }
@@ -117,22 +116,22 @@ public final class DashboardView extends Panel implements View,
         titleLabel.setSizeUndefined();
         titleLabel.addStyleName(ValoTheme.LABEL_H1);
         titleLabel.addStyleName(ValoTheme.LABEL_NO_MARGIN);
-        header.addComponent(titleLabel);
+        header.add(titleLabel);
 
         notificationsButton = buildNotificationsButton();
         Component edit = buildEditButton();
         HorizontalLayout tools = new HorizontalLayout(notificationsButton, edit);
         tools.addStyleName("toolbar");
-        header.addComponent(tools);
+        header.add(tools);
 
         return header;
     }
 
     private NotificationsButton buildNotificationsButton() {
         NotificationsButton result = new NotificationsButton();
-        result.addClickListener(new ClickListener() {
+        result.addClickListener(new ComponentEventListener<ClickEvent<Button>>() {
             @Override
-            public void buttonClick(final ClickEvent event) {
+            public void buttonClick(final ClickEvent<Button> event) {
                 openNotificationsPopup(event);
             }
         });
@@ -146,11 +145,11 @@ public final class DashboardView extends Panel implements View,
         result.addStyleName("icon-edit");
         result.addStyleName(ValoTheme.BUTTON_ICON_ONLY);
         result.setDescription("Edit Dashboard");
-        result.addClickListener(new ClickListener() {
+        result.addClickListener(new ComponentEventListener<ClickEvent<Button>>() {
             @Override
-            public void buttonClick(final ClickEvent event) {
-                getUI().addWindow(
-                        new DashboardEdit(DashboardView.this, titleLabel
+            public void buttonClick(final ClickEvent<Button> event) {
+                V8Utils.addWindow(
+                        getUI().orElse(null), new DashboardEdit(DashboardView.this, titleLabel
                                 .getValue()));
             }
         });
@@ -158,7 +157,7 @@ public final class DashboardView extends Panel implements View,
     }
 
     private Component buildContent() {
-        dashboardPanels = new CssLayout();
+        dashboardPanels = new Div();
         dashboardPanels.addStyleName("dashboard-panels");
         Responsive.makeResponsive(dashboardPanels);
 
@@ -197,11 +196,11 @@ public final class DashboardView extends Panel implements View,
     }
 
     private Component createContentWrapper(final Component content) {
-        final CssLayout slot = new CssLayout();
+        final Div slot = new Div();
         slot.setWidth("100%");
         slot.addStyleName("dashboard-panel-slot");
 
-        CssLayout card = new CssLayout();
+        Div card = new Div();
         card.setWidth("100%");
         card.addStyleName(ValoTheme.LAYOUT_CARD);
 
@@ -216,7 +215,7 @@ public final class DashboardView extends Panel implements View,
         caption.addStyleName(ValoTheme.LABEL_NO_MARGIN);
         content.setCaption(null);
 
-        MenuBar tools = new MenuBar();
+        FMenuBar tools = new FMenuBar();
         tools.addStyleName(ValoTheme.MENUBAR_BORDERLESS);
         MenuItem max = tools.addItem("", FontAwesome.EXPAND, new Command() {
 
@@ -257,7 +256,7 @@ public final class DashboardView extends Panel implements View,
         return slot;
     }
 
-    private void openNotificationsPopup(final ClickEvent event) {
+    private void openNotificationsPopup(final ClickEvent<Button> event) {
         VerticalLayout notificationsLayout = new VerticalLayout();
 
         Label title = new Label("Notifications");
@@ -296,9 +295,9 @@ public final class DashboardView extends Panel implements View,
         footer.setWidth("100%");
         footer.setSpacing(false);
         Button showAll = new Button("View All Notifications",
-                new ClickListener() {
+                new ComponentEventListener<ClickEvent<Button>>() {
                     @Override
-                    public void buttonClick(final ClickEvent event) {
+                    public void buttonClick(final ClickEvent<Button> event) {
                         Notification.show("Not implemented in this demo");
                     }
                 });
@@ -309,13 +308,13 @@ public final class DashboardView extends Panel implements View,
         notificationsLayout.addComponent(footer);
 
         if (notificationsWindow == null) {
-            notificationsWindow = new Window();
+            notificationsWindow = new Dialog();
             notificationsWindow.setWidth(300.0f, Unit.PIXELS);
             notificationsWindow.addStyleName("notifications");
             notificationsWindow.setClosable(false);
             notificationsWindow.setResizable(false);
             notificationsWindow.setDraggable(false);
-            notificationsWindow.setCloseShortcut(KeyCode.ESCAPE, null);
+            notificationsWindow.setCloseShortcut(ShortcutAction.KeyCode.ESCAPE, null);
             notificationsWindow.setContent(notificationsLayout);
         }
 

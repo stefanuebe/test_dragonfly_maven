@@ -11,33 +11,29 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import com.google.common.eventbus.Subscribe;
-import com.vaadin.data.provider.ListDataProvider;
 import sample.vaadin.demo.dashboard.DashboardUI;
 import sample.vaadin.demo.dashboard.domain.Transaction;
 import sample.vaadin.demo.dashboard.event.DashboardEvent.BrowserResizeEvent;
 import sample.vaadin.demo.dashboard.event.DashboardEvent.TransactionReportEvent;
 import sample.vaadin.demo.dashboard.event.DashboardEventBus;
 import sample.vaadin.demo.dashboard.view.DashboardViewType;
-import com.vaadin.event.ShortcutAction.KeyCode;
-import com.vaadin.event.ShortcutListener;
-import com.vaadin.navigator.View;
-import com.vaadin.navigator.ViewChangeListener.ViewChangeEvent;
-import com.vaadin.server.FontAwesome;
-import com.vaadin.server.Page;
-import com.vaadin.server.Responsive;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.Grid;
-import com.vaadin.ui.Grid.Column;
-import com.vaadin.ui.Grid.SelectionMode;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.SingleSelect;
-import com.vaadin.ui.TextField;
-import com.vaadin.ui.UI;
-import com.vaadin.ui.VerticalLayout;
-import com.vaadin.ui.renderers.NumberRenderer;
-import com.vaadin.ui.themes.ValoTheme;
+import com.vaadin.flow.data.provider.ListDataProvider;
+import com.vaadin.featurepack.util.PageUtils;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.featurepack.ui.ValoTheme;
+import com.vaadin.featurepack.ui.VerticalLayout;
+import com.vaadin.flow.component.Component;
+import com.vaadin.featurepack.event.ShortcutAction;
+import com.vaadin.featurepack.ui.FontAwesome;
+import com.vaadin.flow.data.renderer.NumberRenderer;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.featurepack.util.V8Utils;
+import com.vaadin.flow.data.provider.DataProvider;
+import com.vaadin.featurepack.ui.HorizontalLayout;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.featurepack.ui.Label;
+import com.vaadin.featurepack.event.ShortcutListener;
 
 @SuppressWarnings("serial")
 public final class TransactionsView extends VerticalLayout implements View {
@@ -50,7 +46,7 @@ public final class TransactionsView extends VerticalLayout implements View {
             "MM/dd/yyyy hh:mm:ss a");
     private static final DecimalFormat DECIMALFORMAT = new DecimalFormat(
             "#.##");
-    private static final Set<Column<Transaction, ?>> collapsibleColumns = new LinkedHashSet<>();
+    private static final Set<Grid.Column<Transaction, ?>> collapsibleColumns = new LinkedHashSet<>();
 
     public TransactionsView() {
         setSizeFull();
@@ -59,11 +55,11 @@ public final class TransactionsView extends VerticalLayout implements View {
         setSpacing(false);
         DashboardEventBus.register(this);
 
-        addComponent(buildToolbar());
+        add(buildToolbar());
 
         grid = buildGrid();
         singleSelect = grid.asSingleSelect();
-        addComponent(grid);
+        add(grid);
         setExpandRatio(grid, 1);
     }
 
@@ -78,19 +74,19 @@ public final class TransactionsView extends VerticalLayout implements View {
     private Component buildToolbar() {
         HorizontalLayout header = new HorizontalLayout();
         header.addStyleName("viewheader");
-        Responsive.makeResponsive(header);
+        Responsive.makeResponsive(header);/* Auto-migration: Commented out. */
 
         Label title = new Label("Latest Transactions");
         title.setSizeUndefined();
         title.addStyleName(ValoTheme.LABEL_H1);
         title.addStyleName(ValoTheme.LABEL_NO_MARGIN);
-        header.addComponent(title);
+        header.add(title);
 
         createReport = buildCreateReport();
         HorizontalLayout tools = new HorizontalLayout(buildFilter(),
                 createReport);
         tools.addStyleName("toolbar");
-        header.addComponent(tools);
+        header.add(tools);
 
         return header;
     }
@@ -118,7 +114,7 @@ public final class TransactionsView extends VerticalLayout implements View {
                                 || passesFilter(transaction.getCity());
                     }).collect(Collectors.toList());
 
-            ListDataProvider<Transaction> dataProvider = com.vaadin.data.provider.DataProvider
+            ListDataProvider<Transaction> dataProvider = DataProvider
                     .ofCollection(transactions);
             dataProvider.addSortComparator(Comparator
                     .comparing(Transaction::getTime).reversed()::compare);
@@ -129,7 +125,7 @@ public final class TransactionsView extends VerticalLayout implements View {
         filter.setIcon(FontAwesome.SEARCH);
         filter.addStyleName(ValoTheme.TEXTFIELD_INLINE_ICON);
         filter.addShortcutListener(
-                new ShortcutListener("Clear", KeyCode.ESCAPE, null) {
+                new ShortcutListener("Clear", ShortcutAction.KeyCode.ESCAPE, null) {
                     @Override
                     public void handleAction(final Object sender,
                             final Object target) {
@@ -144,30 +140,30 @@ public final class TransactionsView extends VerticalLayout implements View {
         grid.setSelectionMode(SelectionMode.SINGLE);
         grid.setSizeFull();
 
-        Column<Transaction, String> time = grid.addColumn(
+        Grid.Column<Transaction> time = grid.addColumn(
                 transaction -> DATEFORMAT.format(transaction.getTime()));
-        time.setId("Time").setHidable(true);
+        time.setKey("Time").setHidable(true);/* Auto-migration: TODO Grid supports only programmatic hiding with setVisible(false) */
 
         collapsibleColumns
-                .add(grid.addColumn(Transaction::getCountry).setId("Country"));
+                .add(grid.addColumn(Transaction::getCountry).setKey("Country"));
         collapsibleColumns
-                .add(grid.addColumn(Transaction::getCity).setId("City"));
+                .add(grid.addColumn(Transaction::getCity).setKey("City"));
         collapsibleColumns
-                .add(grid.addColumn(Transaction::getTheater).setId("Theater"));
+                .add(grid.addColumn(Transaction::getTheater).setKey("Theater"));
         collapsibleColumns
-                .add(grid.addColumn(Transaction::getRoom).setId("Room"));
+                .add(grid.addColumn(Transaction::getRoom).setKey("Room"));
         collapsibleColumns
-                .add(grid.addColumn(Transaction::getRoom).setId("Title"));
+                .add(grid.addColumn(Transaction::getRoom).setKey("Title"));
         collapsibleColumns
-                .add(grid.addColumn(Transaction::getSeats, new NumberRenderer())
-                        .setId("Seats"));
-        grid.addColumn(transaction -> "$"
-                + DECIMALFORMAT.format(transaction.getPrice())).setId("Price")
+                .add(V8Utils.addColumn(grid, Transaction::getSeats, new NumberRenderer(ValueProvider.identity(), java.util.Locale.getDefault()))
+                        .setKey("Seats"));
+        grid.addColumn(transaction -> "$"/* Auto-migration: TODO Grid supports only programmatic hiding with setVisible(false) */
+                + DECIMALFORMAT.format(transaction.getPrice())).setKey("Price")
                 .setHidable(true);
 
         grid.setColumnReorderingAllowed(true);
 
-        ListDataProvider<Transaction> dataProvider = com.vaadin.data.provider.DataProvider
+        ListDataProvider<Transaction> dataProvider = DataProvider
                 .ofCollection(DashboardUI.getDataProvider()
                         .getRecentTransactions(200));
         dataProvider.addSortComparator(
@@ -194,9 +190,9 @@ public final class TransactionsView extends VerticalLayout implements View {
 
     private boolean defaultColumnsVisible() {
         boolean result = true;
-        for (Column<Transaction, ?> column : collapsibleColumns) {
-            if (column.isHidden() == Page.getCurrent()
-                    .getBrowserWindowWidth() < 800) {
+        for (Grid.Column<Transaction> column : collapsibleColumns) {
+            if (V8Utils.isHidden(column) == PageUtils
+                    .getBrowserWindowWidth(UI.getCurrent().getPage()) < 800) {
                 result = false;
             }
         }
@@ -209,9 +205,9 @@ public final class TransactionsView extends VerticalLayout implements View {
         // enough to make the table fit better.
 
         if (defaultColumnsVisible()) {
-            for (Column<Transaction, ?> column : collapsibleColumns) {
-                column.setHidden(
-                        Page.getCurrent().getBrowserWindowWidth() < 800);
+            for (Grid.Column<Transaction> column : collapsibleColumns) {
+                column.setVisible(
+                        !Page.getCurrent().getBrowserWindowWidth() < 800);
             }
         }
     }

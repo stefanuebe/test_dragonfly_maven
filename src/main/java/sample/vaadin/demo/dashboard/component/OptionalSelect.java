@@ -1,15 +1,15 @@
 package sample.vaadin.demo.dashboard.component;
 
 import java.util.Iterator;
-
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.themes.ValoTheme;
-import com.vaadin.v7.data.util.MethodProperty;
-import com.vaadin.v7.ui.CheckBox;
-import com.vaadin.v7.ui.ComboBox;
-import com.vaadin.v7.ui.CustomField;
+import com.vaadin.featurepack.data.util.MethodProperty;
+import com.vaadin.featurepack.ui.FCheckBox;
+import com.vaadin.featurepack.ui.FComboBox;
+import com.vaadin.featurepack.ui.Alignment;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.Unit;
+import com.vaadin.featurepack.data.Property;
+import com.vaadin.featurepack.ui.HorizontalLayout;
+import com.vaadin.featurepack.ui.CustomField;
 
 /*
  * This component extends a CustomField and implements all the necessary
@@ -18,8 +18,8 @@ import com.vaadin.v7.ui.CustomField;
 @SuppressWarnings({ "serial", "unchecked" })
 public final class OptionalSelect<T> extends CustomField<T> {
 
-    private final CheckBox checkBox;
-    private final ComboBox comboBox;
+    private final FCheckBox checkBox;
+    private final FComboBox comboBox;
     private final HorizontalLayout content;
 
     @Override
@@ -32,28 +32,28 @@ public final class OptionalSelect<T> extends CustomField<T> {
         content.addStyleName(ValoTheme.LAYOUT_HORIZONTAL_WRAPPING);
         content.setDefaultComponentAlignment(Alignment.MIDDLE_LEFT);
 
-        comboBox = new ComboBox();
+        comboBox = new FComboBox();
         comboBox.setTextInputAllowed(false);
         comboBox.setNullSelectionAllowed(false);
         comboBox.addStyleName(ValoTheme.COMBOBOX_SMALL);
         comboBox.setWidth(10.0f, Unit.EM);
         comboBox.setEnabled(false);
-        comboBox.addValueChangeListener(new ValueChangeListener() {
+        comboBox.addValueChangeListener(new Property.ValueChangeListener() {
             @Override
             public void valueChange(
-                    final com.vaadin.v7.data.Property.ValueChangeEvent event) {
+                    final Property.ValueChangeEvent event) {
                 setValue((T) event.getProperty().getValue());
             }
         });
-        content.addComponent(comboBox);
+        content.add(comboBox);
 
-        checkBox = new CheckBox("Subscribe to newsletter", false);
+        checkBox = new FCheckBox("Subscribe to newsletter", false);
         checkBox.setPropertyDataSource(
                 new MethodProperty<Boolean>(comboBox, "enabled"));
-        checkBox.addValueChangeListener(new ValueChangeListener() {
+        checkBox.addValueChangeListener(new Property.ValueChangeListener() {
             @Override
             public void valueChange(
-                    final com.vaadin.v7.data.Property.ValueChangeEvent event) {
+                    final Property.ValueChangeEvent event) {
                 if ((Boolean) event.getProperty().getValue()) {
                     if (comboBox.getValue() == null) {
                         Iterator<?> iterator = comboBox.getItemIds().iterator();
@@ -67,7 +67,7 @@ public final class OptionalSelect<T> extends CustomField<T> {
             }
         });
 
-        content.addComponent(checkBox, 0);
+        content.addComponentAtIndex(0, checkBox);
     }
 
     @Override

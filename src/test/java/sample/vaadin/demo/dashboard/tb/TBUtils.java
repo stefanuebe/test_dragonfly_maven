@@ -4,7 +4,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
 import sample.vaadin.demo.dashboard.tb.pageobjects.TBLoginView;
-import com.vaadin.testbench.TestBench;
 
 public class TBUtils {
 

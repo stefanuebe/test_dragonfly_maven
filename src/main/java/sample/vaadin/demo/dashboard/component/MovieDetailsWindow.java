@@ -6,39 +6,39 @@ import java.util.Date;
 import sample.vaadin.demo.dashboard.domain.Movie;
 import sample.vaadin.demo.dashboard.event.DashboardEvent.CloseOpenWindowsEvent;
 import sample.vaadin.demo.dashboard.event.DashboardEventBus;
-import com.vaadin.event.ShortcutAction.KeyCode;
-import com.vaadin.server.ExternalResource;
-import com.vaadin.server.Responsive;
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Button.ClickEvent;
-import com.vaadin.ui.Button.ClickListener;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.FormLayout;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.Image;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.Panel;
-import com.vaadin.ui.UI;
-import com.vaadin.ui.VerticalLayout;
-import com.vaadin.ui.Window;
-import com.vaadin.ui.themes.ValoTheme;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.featurepack.ui.Alignment;
+import com.vaadin.featurepack.ui.ValoTheme;
+import com.vaadin.flow.component.html.Image;
+import com.vaadin.featurepack.event.ShortcutAction;
+import com.vaadin.featurepack.ui.VerticalLayout;
+import com.vaadin.flow.component.Component;
+import com.vaadin.featurepack.ui.Panel;
+import com.vaadin.flow.component.ClickEvent;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.featurepack.ui.FormLayout;
+import com.vaadin.featurepack.util.V8Utils;
+import com.vaadin.flow.component.Unit;
+import com.vaadin.featurepack.ui.HorizontalLayout;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.featurepack.ui.Label;
 
 @SuppressWarnings("serial")
-public final class MovieDetailsWindow extends Window {
+public final class MovieDetailsWindow extends Dialog {
 
     private final Label synopsis = new Label();
 
     private MovieDetailsWindow(final Movie movie, final Date startTime,
             final Date endTime) {
         addStyleName("moviedetailswindow");
-        Responsive.makeResponsive(this);
+        Responsive.makeResponsive(this);/* Auto-migration: Commented out. */
 
         setCaption(movie.getTitle());
-        center();
-        setCloseShortcut(KeyCode.ESCAPE, null);
+        V8Utils.center(this);
+        setCloseShortcut(ShortcutAction.KeyCode.ESCAPE, null);
         setResizable(false);
-        setClosable(false);
+        V8Utils.setClosable(this, false);
         setHeight(90.0f, Unit.PERCENTAGE);
 
         VerticalLayout content = new VerticalLayout();
@@ -52,10 +52,10 @@ public final class MovieDetailsWindow extends Window {
         detailsWrapper.setSizeFull();
         detailsWrapper.addStyleName(ValoTheme.PANEL_BORDERLESS);
         detailsWrapper.addStyleName("scroll-divider");
-        content.addComponent(detailsWrapper);
+        content.add(detailsWrapper);
         content.setExpandRatio(detailsWrapper, 1f);
 
-        content.addComponent(buildFooter());
+        content.add(buildFooter());
     }
 
     private Component buildFooter() {
@@ -66,14 +66,14 @@ public final class MovieDetailsWindow extends Window {
 
         Button ok = new Button("Close");
         ok.addStyleName(ValoTheme.BUTTON_PRIMARY);
-        ok.addClickListener(new ClickListener() {
+        ok.addClickListener(new ComponentEventListener<ClickEvent<Button>>() {
             @Override
-            public void buttonClick(final ClickEvent event) {
+            public void buttonClick(final ClickEvent<Button> event) {
                 close();
             }
         });
         ok.focus();
-        footer.addComponent(ok);
+        footer.add(ok);
         footer.setComponentAlignment(ok, Alignment.TOP_RIGHT);
         return footer;
     }
@@ -88,10 +88,10 @@ public final class MovieDetailsWindow extends Window {
         final Image coverImage = new Image(null, new ExternalResource(
                 movie.getThumbUrl()));
         coverImage.addStyleName("cover");
-        details.addComponent(coverImage);
+        details.add(coverImage);
 
         Component detailsForm = buildDetailsForm(movie, startTime, endTime);
-        details.addComponent(detailsForm);
+        details.add(detailsForm);
         details.setExpandRatio(detailsForm, 1);
 
         return details;
@@ -110,40 +110,40 @@ public final class MovieDetailsWindow extends Window {
             label = new Label(df.format(startTime));
             label.setSizeUndefined();
             label.setCaption("Date");
-            fields.addComponent(label);
+            fields.add(label);
 
             df.applyPattern("hh:mm a");
             label = new Label(df.format(startTime));
             label.setSizeUndefined();
             label.setCaption("Starts");
-            fields.addComponent(label);
+            fields.add(label);
         }
 
         if (endTime != null) {
             label = new Label(df.format(endTime));
             label.setSizeUndefined();
             label.setCaption("Ends");
-            fields.addComponent(label);
+            fields.add(label);
         }
 
         label = new Label(movie.getDuration() + " minutes");
         label.setSizeUndefined();
         label.setCaption("Duration");
-        fields.addComponent(label);
+        fields.add(label);
 
         synopsis.setData(movie.getSynopsis());
         synopsis.setCaption("Synopsis");
         updateSynopsis(movie, false);
-        fields.addComponent(synopsis);
+        fields.add(synopsis);
 
         final Button more = new Button("More…");
         more.addStyleName(ValoTheme.BUTTON_LINK);
-        fields.addComponent(more);
-        more.addClickListener(new ClickListener() {
+        fields.add(more);
+        more.addClickListener(new ComponentEventListener<ClickEvent<Button>>() {
             @Override
-            public void buttonClick(final ClickEvent event) {
+            public void buttonClick(final ClickEvent<Button> event) {
                 updateSynopsis(null, true);
-                event.getButton().setVisible(false);
+                event.getFButton().setVisible(false);
                 MovieDetailsWindow.this.focus();
             }
         });
@@ -168,8 +168,8 @@ public final class MovieDetailsWindow extends Window {
     public static void open(final Movie movie, final Date startTime,
             final Date endTime) {
         DashboardEventBus.post(new CloseOpenWindowsEvent());
-        Window w = new MovieDetailsWindow(movie, startTime, endTime);
-        UI.getCurrent().addWindow(w);
+        Dialog w = new MovieDetailsWindow(movie, startTime, endTime);
+        V8Utils.addWindow(UI.getCurrent(), w);
         w.focus();
     }
 }

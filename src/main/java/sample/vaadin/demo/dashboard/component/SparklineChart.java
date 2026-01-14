@@ -5,30 +5,26 @@ import java.util.List;
 
 import org.apache.commons.lang3.ArrayUtils;
 
-import com.vaadin.addon.charts.Chart;
-import com.vaadin.addon.charts.model.AxisTitle;
-import com.vaadin.addon.charts.model.ChartType;
-import com.vaadin.addon.charts.model.Configuration;
-import com.vaadin.addon.charts.model.Credits;
-import com.vaadin.addon.charts.model.DashStyle;
-import com.vaadin.addon.charts.model.DataLabels;
-import com.vaadin.addon.charts.model.DataSeries;
-import com.vaadin.addon.charts.model.DataSeriesItem;
-import com.vaadin.addon.charts.model.Labels;
-import com.vaadin.addon.charts.model.Legend;
-import com.vaadin.addon.charts.model.Marker;
-import com.vaadin.addon.charts.model.PlotOptionsLine;
-import com.vaadin.addon.charts.model.XAxis;
-import com.vaadin.addon.charts.model.YAxis;
-import com.vaadin.addon.charts.model.style.Color;
-import com.vaadin.addon.charts.model.style.SolidColor;
 import sample.vaadin.demo.dashboard.data.dummy.DummyDataGenerator;
-import com.vaadin.shared.ui.ContentMode;
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.VerticalLayout;
-import com.vaadin.ui.themes.ValoTheme;
+import com.vaadin.featurepack.ui.Alignment;
+import com.vaadin.featurepack.ui.ValoTheme;
+import com.vaadin.flow.component.charts.Chart;
+import com.vaadin.featurepack.ui.VerticalLayout;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.charts.model.PlotOptionsLine;
+import com.vaadin.flow.component.charts.model.Marker;
+import com.vaadin.flow.component.charts.model.XAxis;
+import com.vaadin.flow.component.charts.model.Labels;
+import com.vaadin.flow.component.charts.model.Configuration;
+import com.vaadin.flow.component.charts.model.DataSeriesItem;
+import com.vaadin.flow.component.charts.model.DataLabels;
+import com.vaadin.flow.component.charts.model.style.Color;
+import com.vaadin.flow.component.charts.model.Legend;
+import com.vaadin.flow.component.charts.model.AxisTitle;
+import com.vaadin.flow.component.charts.model.DataSeries;
+import com.vaadin.flow.component.charts.model.YAxis;
+import com.vaadin.featurepack.ui.Label;
+import com.vaadin.flow.component.charts.model.style.SolidColor;
 
 @SuppressWarnings("serial")
 public class SparklineChart extends VerticalLayout {
@@ -48,15 +44,15 @@ public class SparklineChart extends VerticalLayout {
         Label current = new Label(prefix + values[values.length - 1] + unit);
         current.setSizeUndefined();
         current.addStyleName(ValoTheme.LABEL_HUGE);
-        addComponent(current);
+        add(current);
 
         Label title = new Label(name);
         title.setSizeUndefined();
         title.addStyleName(ValoTheme.LABEL_SMALL);
         title.addStyleName(ValoTheme.LABEL_LIGHT);
-        addComponent(title);
+        add(title);
 
-        addComponent(buildSparkline(values, color));
+        add(buildSparkline(values, color));
 
         List<Integer> vals = Arrays.asList(ArrayUtils.toObject(values));
         Label highLow = new Label(
@@ -67,7 +63,7 @@ public class SparklineChart extends VerticalLayout {
         highLow.addStyleName(ValoTheme.LABEL_TINY);
         highLow.addStyleName(ValoTheme.LABEL_LIGHT);
         highLow.setSizeUndefined();
-        addComponent(highLow);
+        add(highLow);
 
     }
 

@@ -1,12 +1,10 @@
 package sample.vaadin.demo.dashboard.tb.pageobjects;
 
 import org.openqa.selenium.WebDriver;
-
+import com.vaadin.testbench.BrowserTestBase;
 import com.vaadin.testbench.ElementQuery;
-import com.vaadin.testbench.TestBenchTestCase;
-import com.vaadin.testbench.elements.ButtonElement;
 
-public class TBLoginView extends TestBenchTestCase {
+public class TBLoginView extends BrowserTestBase {
 
     public TBLoginView(WebDriver driver) {
         setDriver(driver);

@@ -2,25 +2,23 @@ package sample.vaadin.demo.dashboard.view;
 
 import sample.vaadin.demo.dashboard.event.DashboardEvent.UserLoginRequestedEvent;
 import sample.vaadin.demo.dashboard.event.DashboardEventBus;
-import com.vaadin.event.ShortcutAction.KeyCode;
-import com.vaadin.server.FontAwesome;
-import com.vaadin.server.Page;
-import com.vaadin.server.Responsive;
-import com.vaadin.shared.Position;
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Button.ClickEvent;
-import com.vaadin.ui.Button.ClickListener;
-import com.vaadin.ui.CheckBox;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.CssLayout;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.Notification;
-import com.vaadin.ui.PasswordField;
-import com.vaadin.ui.TextField;
-import com.vaadin.ui.VerticalLayout;
-import com.vaadin.ui.themes.ValoTheme;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.featurepack.ui.Alignment;
+import com.vaadin.featurepack.ui.ValoTheme;
+import com.vaadin.featurepack.ui.VerticalLayout;
+import com.vaadin.flow.component.Component;
+import com.vaadin.featurepack.event.ShortcutAction;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.ClickEvent;
+import com.vaadin.featurepack.ui.FontAwesome;
+import com.vaadin.flow.component.checkbox.Checkbox;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.textfield.PasswordField;
+import com.vaadin.flow.component.UI;
+import com.vaadin.featurepack.ui.HorizontalLayout;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.featurepack.ui.Label;
 
 @SuppressWarnings("serial")
 public class LoginView extends VerticalLayout {
@@ -31,7 +29,7 @@ public class LoginView extends VerticalLayout {
         setSpacing(false);
 
         Component loginForm = buildLoginForm();
-        addComponent(loginForm);
+        add(loginForm);
         setComponentAlignment(loginForm, Alignment.MIDDLE_CENTER);
 
         Notification notification = new Notification(
@@ -42,7 +40,7 @@ public class LoginView extends VerticalLayout {
         notification.setStyleName("tray dark small closable login-help");
         notification.setPosition(Position.BOTTOM_CENTER);
         notification.setDelayMsec(20000);
-        notification.show(Page.getCurrent());
+        notification.show(UI.getCurrent().getPage());
     }
 
     private Component buildLoginForm() {
@@ -54,7 +52,7 @@ public class LoginView extends VerticalLayout {
 
         loginPanel.addComponent(buildLabels());
         loginPanel.addComponent(buildFields());
-        loginPanel.addComponent(new CheckBox("Remember me", true));
+        loginPanel.addComponent(new Checkbox("Remember me", true));
         return loginPanel;
     }
 
@@ -72,15 +70,15 @@ public class LoginView extends VerticalLayout {
 
         final Button signin = new Button("Sign In");
         signin.addStyleName(ValoTheme.BUTTON_PRIMARY);
-        signin.setClickShortcut(KeyCode.ENTER);
+        signin.setClickShortcut(ShortcutAction.KeyCode.ENTER);
         signin.focus();
 
-        fields.addComponents(username, password, signin);
+        fields.add(username, password, signin);
         fields.setComponentAlignment(signin, Alignment.BOTTOM_LEFT);
 
-        signin.addClickListener(new ClickListener() {
+        signin.addClickListener(new ComponentEventListener<ClickEvent<Button>>() {
             @Override
-            public void buttonClick(final ClickEvent event) {
+            public void buttonClick(final ClickEvent<Button> event) {
                 DashboardEventBus.post(new UserLoginRequestedEvent(username
                         .getValue(), password.getValue()));
             }
@@ -89,20 +87,20 @@ public class LoginView extends VerticalLayout {
     }
 
     private Component buildLabels() {
-        CssLayout labels = new CssLayout();
+        Div labels = new Div();
         labels.addStyleName("labels");
 
         Label welcome = new Label("Welcome");
         welcome.setSizeUndefined();
         welcome.addStyleName(ValoTheme.LABEL_H4);
         welcome.addStyleName(ValoTheme.LABEL_COLORED);
-        labels.addComponent(welcome);
+        labels.add(welcome);
 
         Label title = new Label("QuickTickets Dashboard");
         title.setSizeUndefined();
         title.addStyleName(ValoTheme.LABEL_H3);
         title.addStyleName(ValoTheme.LABEL_LIGHT);
-        labels.addComponent(title);
+        labels.add(title);
         return labels;
     }
 

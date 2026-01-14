@@ -3,11 +3,9 @@ package sample.vaadin.demo.dashboard.tb.pageobjects;
 import org.openqa.selenium.WebDriver;
 
 import sample.vaadin.demo.dashboard.view.reports.ReportsView;
-import com.vaadin.testbench.TestBenchTestCase;
-import com.vaadin.testbench.elements.ButtonElement;
-import com.vaadin.testbench.elements.WindowElement;
+import com.vaadin.testbench.BrowserTestBase;
 
-public class TBConfirmDialog extends TestBenchTestCase {
+public class TBConfirmDialog extends BrowserTestBase {
 
     private final WindowElement scope;
 

@@ -9,9 +9,9 @@ import sample.vaadin.demo.dashboard.tb.pageobjects.TBDashboardEdit;
 import sample.vaadin.demo.dashboard.tb.pageobjects.TBDashboardView;
 import sample.vaadin.demo.dashboard.tb.pageobjects.TBLoginView;
 import sample.vaadin.demo.dashboard.tb.pageobjects.TBMainView;
-import com.vaadin.testbench.TestBenchTestCase;
+import com.vaadin.testbench.BrowserTestBase;
 
-public class DashboardViewIT extends TestBenchTestCase {
+public class DashboardViewIT extends BrowserTestBase {
 
     private TBLoginView loginView;
     private TBMainView mainView;

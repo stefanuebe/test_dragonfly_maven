@@ -40,8 +40,7 @@ import sample.vaadin.demo.dashboard.domain.Movie;
 import sample.vaadin.demo.dashboard.domain.MovieRevenue;
 import sample.vaadin.demo.dashboard.domain.Transaction;
 import sample.vaadin.demo.dashboard.domain.User;
-import com.vaadin.server.VaadinRequest;
-import com.vaadin.util.CurrentInstance;
+import com.vaadin.flow.server.VaadinRequest;
 
 /**
  * A dummy implementation for the backend API.

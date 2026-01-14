@@ -4,11 +4,9 @@ import org.openqa.selenium.WebDriver;
 
 import sample.vaadin.demo.dashboard.view.dashboard.DashboardView;
 import sample.vaadin.demo.dashboard.view.dashboard.DashboardView.NotificationsButton;
-import com.vaadin.testbench.TestBenchTestCase;
-import com.vaadin.testbench.elements.ButtonElement;
-import com.vaadin.testbench.elements.LabelElement;
+import com.vaadin.testbench.BrowserTestBase;
 
-public class TBDashboardView extends TestBenchTestCase {
+public class TBDashboardView extends BrowserTestBase {
 
     public TBDashboardView(WebDriver driver) {
         setDriver(driver);

@@ -1,13 +1,9 @@
 package sample.vaadin.demo.dashboard.tb.pageobjects;
 
 import org.openqa.selenium.WebDriver;
+import com.vaadin.testbench.BrowserTestBase;
 
-import com.vaadin.testbench.TestBenchTestCase;
-import com.vaadin.testbench.elements.ButtonElement;
-import com.vaadin.testbench.elements.TextFieldElement;
-import com.vaadin.testbench.elements.WindowElement;
-
-public class TBDashboardEdit extends TestBenchTestCase {
+public class TBDashboardEdit extends BrowserTestBase {
     private final WindowElement scope;
 
     public TBDashboardEdit(WebDriver driver) {

@@ -9,29 +9,19 @@ import sample.vaadin.demo.dashboard.component.TopSixTheatersChart;
 import sample.vaadin.demo.dashboard.component.TopTenMoviesTable;
 import sample.vaadin.demo.dashboard.component.TransactionsListing;
 import sample.vaadin.demo.dashboard.domain.Transaction;
-import com.vaadin.event.LayoutEvents.LayoutClickEvent;
-import com.vaadin.event.LayoutEvents.LayoutClickListener;
-import com.vaadin.event.Transferable;
-import com.vaadin.event.dd.DragAndDropEvent;
-import com.vaadin.event.dd.DropHandler;
-import com.vaadin.event.dd.DropTarget;
-import com.vaadin.event.dd.TargetDetails;
-import com.vaadin.event.dd.acceptcriteria.AcceptAll;
-import com.vaadin.event.dd.acceptcriteria.AcceptCriterion;
-import com.vaadin.server.FontAwesome;
-import com.vaadin.shared.ui.ContentMode;
-import com.vaadin.shared.ui.dd.VerticalDropLocation;
-import com.vaadin.ui.AbstractComponent;
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.CustomComponent;
-import com.vaadin.ui.DragAndDropWrapper;
-import com.vaadin.ui.DragAndDropWrapper.DragStartMode;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.TextField;
-import com.vaadin.ui.VerticalLayout;
-import com.vaadin.ui.themes.ValoTheme;
+import com.vaadin.featurepack.ui.Alignment;
+import com.vaadin.featurepack.ui.VerticalLayout;
+import com.vaadin.flow.component.Component;
+import com.vaadin.featurepack.ui.FAbstractComponent;
+import com.vaadin.featurepack.ui.FontAwesome;
+import com.vaadin.featurepack.ui.CustomComponent;
+import com.vaadin.featurepack.event.LayoutEvents.LayoutClickEvent;
+import com.vaadin.featurepack.event.LayoutEvents.LayoutClickListener;
+import com.vaadin.featurepack.event.LayoutEvents;
+import com.vaadin.flow.component.Unit;
+import com.vaadin.featurepack.ui.HorizontalLayout;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.featurepack.ui.Label;
 
 @SuppressWarnings({ "serial", "unchecked" })
 public final class ReportEditor extends VerticalLayout {
@@ -48,13 +38,13 @@ public final class ReportEditor extends VerticalLayout {
         setSpacing(false);
 
         Component palette = buildPalette();
-        addComponent(palette);
+        add(palette);
         setComponentAlignment(palette, Alignment.TOP_CENTER);
 
         canvas = new SortableLayout();
         canvas.setWidth(100.0f, Unit.PERCENTAGE);
         canvas.addStyleName("canvas");
-        addComponent(canvas);
+        add(canvas);
         setExpandRatio(canvas, 1);
     }
 
@@ -67,9 +57,9 @@ public final class ReportEditor extends VerticalLayout {
         paletteLayout.setWidthUndefined();
         paletteLayout.addStyleName("palette");
 
-        paletteLayout.addComponent(buildPaletteItem(PaletteItemType.TEXT));
-        paletteLayout.addComponent(buildPaletteItem(PaletteItemType.TABLE));
-        paletteLayout.addComponent(buildPaletteItem(PaletteItemType.CHART));
+        paletteLayout.add(buildPaletteItem(PaletteItemType.TEXT));
+        paletteLayout.add(buildPaletteItem(PaletteItemType.TABLE));
+        paletteLayout.add(buildPaletteItem(PaletteItemType.CHART));
 
         paletteLayout.addLayoutClickListener(new LayoutClickListener() {
             @Override
@@ -128,7 +118,7 @@ public final class ReportEditor extends VerticalLayout {
                 }
                 listener.titleChanged(t, ReportEditor.this);
             });
-            layout.addComponent(titleLabel);
+            layout.add(titleLabel);
 
             dropHandler = new ReorderLayoutDropHandler();
 
@@ -150,14 +140,14 @@ public final class ReportEditor extends VerticalLayout {
                     Component sourceComponent = transferable
                             .getSourceComponent();
 
-                    if (sourceComponent != layout.getParent()) {
-                        Object type = ((AbstractComponent) sourceComponent)
+                    if (sourceComponent != layout.getFParent()) {
+                        Object type = ((FAbstractComponent) sourceComponent)
                                 .getData();
                         addComponent((PaletteItemType) type, null);
                     }
                 }
             });
-            layout.addComponent(placeholder);
+            layout.add(placeholder);
         }
 
         public void setTitle(final String title) {
@@ -166,13 +156,12 @@ public final class ReportEditor extends VerticalLayout {
 
         public void addComponent(final PaletteItemType paletteItemType,
                 final Object prefillData) {
-            if (placeholder.getParent() != null) {
-                layout.removeComponent(placeholder);
+            if (placeholder.getFParent() != null) {
+                layout.remove(placeholder);
             }
-            layout.addComponent(
-                    new WrappedComponent(createComponentFromPaletteItem(
-                            paletteItemType, prefillData)),
-                    1);
+            layout.addComponentAtIndex(
+                    1, new WrappedComponent(createComponentFromPaletteItem(
+                            paletteItemType, prefillData)));
         }
 
         private Component createComponentFromPaletteItem(
@@ -224,15 +213,15 @@ public final class ReportEditor extends VerticalLayout {
                 DropTarget target = dropTargetData.getTarget();
 
                 if (sourceComponent.getParent() != layout) {
-                    Object paletteItemType = ((AbstractComponent) sourceComponent)
+                    Object paletteItemType = ((FAbstractComponent) sourceComponent)
                             .getData();
 
-                    AbstractComponent c = new WrappedComponent(
+                    FAbstractComponent c = new WrappedComponent(
                             createComponentFromPaletteItem(
                                     (PaletteItemType) paletteItemType, null));
 
                     int index = 0;
-                    Iterator<Component> componentIterator = layout.iterator();
+                    Iterator<Component> componentIterator = layout.getChildren().iterator();
                     Component next = null;
                     while (next != target && componentIterator.hasNext()) {
                         next = componentIterator.next();
@@ -302,9 +291,9 @@ public final class ReportEditor extends VerticalLayout {
     }
 
     public enum PaletteItemType {
-        TEXT("Text Block", FontAwesome.FONT), TABLE("Top 10 Movies",
-                FontAwesome.TABLE), CHART("Top 6 Revenue",
-                        FontAwesome.BAR_CHART_O), TRANSACTIONS(
+        TEXT("Text Block", com.vaadin.featurepack.ui.FontAwesome.FONT), TABLE("Top 10 Movies",
+                com.vaadin.featurepack.ui.FontAwesome.TABLE), CHART("Top 6 Revenue",
+                        com.vaadin.featurepack.ui.FontAwesome.BAR_CHART_O), TRANSACTIONS(
                                 "Latest transactions", null);
 
         private final String title;

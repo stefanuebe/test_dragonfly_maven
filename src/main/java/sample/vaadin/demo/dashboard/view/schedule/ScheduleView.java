@@ -12,40 +12,29 @@ import sample.vaadin.demo.dashboard.domain.Movie;
 import sample.vaadin.demo.dashboard.domain.Transaction;
 import sample.vaadin.demo.dashboard.event.DashboardEvent.BrowserResizeEvent;
 import sample.vaadin.demo.dashboard.event.DashboardEventBus;
-import com.vaadin.event.LayoutEvents.LayoutClickEvent;
-import com.vaadin.event.LayoutEvents.LayoutClickListener;
-import com.vaadin.navigator.View;
-import com.vaadin.navigator.ViewChangeListener.ViewChangeEvent;
-import com.vaadin.server.ExternalResource;
-import com.vaadin.server.Page;
-import com.vaadin.server.WebBrowser;
-import com.vaadin.shared.MouseEventDetails.MouseButton;
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Button.ClickEvent;
-import com.vaadin.ui.Button.ClickListener;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.CssLayout;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.Image;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.Notification;
-import com.vaadin.ui.TabSheet;
-import com.vaadin.ui.UI;
-import com.vaadin.ui.VerticalLayout;
-import com.vaadin.ui.themes.ValoTheme;
-import com.vaadin.v7.ui.Calendar;
-import com.vaadin.v7.ui.components.calendar.CalendarComponentEvents.EventClick;
-import com.vaadin.v7.ui.components.calendar.CalendarComponentEvents.EventClickHandler;
-import com.vaadin.v7.ui.components.calendar.CalendarComponentEvents.EventResize;
-import com.vaadin.v7.ui.components.calendar.CalendarComponentEvents.MoveEvent;
-import com.vaadin.v7.ui.components.calendar.event.CalendarEvent;
-import com.vaadin.v7.ui.components.calendar.event.CalendarEventProvider;
-import com.vaadin.v7.ui.components.calendar.handler.BasicEventMoveHandler;
-import com.vaadin.v7.ui.components.calendar.handler.BasicEventResizeHandler;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.featurepack.util.PageUtils;
+import com.vaadin.featurepack.ui.Alignment;
+import com.vaadin.flow.component.html.Image;
+import com.vaadin.flow.component.Component;
+import com.vaadin.featurepack.ui.VerticalLayout;
+import com.vaadin.flow.component.tabs.Tab;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.ClickEvent;
+import com.vaadin.featurepack.event.LayoutEvents.LayoutClickEvent;
+import com.vaadin.featurepack.event.LayoutEvents.LayoutClickListener;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.featurepack.event.LayoutEvents;
+import com.vaadin.featurepack.ui.FTabSheet;
+import com.vaadin.flow.server.WebBrowser;
+import com.vaadin.flow.component.Unit;
+import com.vaadin.flow.component.UI;
+import com.vaadin.featurepack.ui.HorizontalLayout;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.featurepack.ui.Label;
 
 @SuppressWarnings("serial")
-public final class ScheduleView extends CssLayout implements View {
+public final class ScheduleView extends Div implements View {
 
     private Calendar calendar;
     private final Component tray;
@@ -55,17 +44,17 @@ public final class ScheduleView extends CssLayout implements View {
         addStyleName("schedule");
         DashboardEventBus.register(this);
 
-        TabSheet tabs = new TabSheet();
+        FTabSheet tabs = new FTabSheet();
         tabs.setSizeFull();
         tabs.addStyleName(ValoTheme.TABSHEET_PADDED_TABBAR);
 
-        tabs.addComponent(buildCalendarView());
-        tabs.addComponent(buildCatalogView());
+        tabs.add(new Tab("AUTO MIGRATION: default tab name"), buildCalendarView());
+        tabs.add(new Tab("AUTO MIGRATION: default tab name"), buildCatalogView());
 
-        addComponent(tabs);
+        add(tabs);
 
         tray = buildTray();
-        addComponent(tray);
+        add(tray);
 
         injectMovieCoverStyles();
     }
@@ -82,7 +71,7 @@ public final class ScheduleView extends CssLayout implements View {
         // Add all movie cover images as classes to CSSInject
         String styles = "";
         for (Movie m : DashboardUI.getDataProvider().getMovies()) {
-            WebBrowser webBrowser = Page.getCurrent().getWebBrowser();
+            WebBrowser webBrowser = PageUtils.getWebBrowser(UI.getCurrent().getPage());
 
             String bg = "url(VAADIN/themes/" + UI.getCurrent().getTheme()
                     + "/img/event-title-bg.png), url(" + m.getThumbUrl() + ")";
@@ -167,7 +156,7 @@ public final class ScheduleView extends CssLayout implements View {
     }
 
     private Component buildCatalogView() {
-        CssLayout catalog = new CssLayout();
+        Div catalog = new Div();
         catalog.setCaption("Catalog");
         catalog.addStyleName("catalog");
 
@@ -196,7 +185,7 @@ public final class ScheduleView extends CssLayout implements View {
                     }
                 }
             });
-            catalog.addComponent(frame);
+            catalog.add(frame);
         }
         return catalog;
     }
@@ -215,9 +204,9 @@ public final class ScheduleView extends CssLayout implements View {
         tray.setComponentAlignment(warning, Alignment.MIDDLE_LEFT);
         tray.setExpandRatio(warning, 1);
 
-        ClickListener close = new ClickListener() {
+        ComponentEventListener<ClickEvent<Button>> close = new ComponentEventListener<ClickEvent<Button>>() {
             @Override
-            public void buttonClick(final ClickEvent event) {
+            public void buttonClick(final ClickEvent<Button> event) {
                 setTrayVisible(false);
             }
         };
@@ -230,9 +219,9 @@ public final class ScheduleView extends CssLayout implements View {
 
         Button discard = new Button("Discard");
         discard.addClickListener(close);
-        discard.addClickListener(new ClickListener() {
+        discard.addClickListener(new ComponentEventListener<ClickEvent<Button>>() {
             @Override
-            public void buttonClick(final ClickEvent event) {
+            public void buttonClick(final ClickEvent<Button> event) {
                 calendar.markAsDirty();
             }
         });

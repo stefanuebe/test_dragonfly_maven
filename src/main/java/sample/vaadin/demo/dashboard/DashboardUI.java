@@ -3,9 +3,6 @@ package sample.vaadin.demo.dashboard;
 import java.util.Locale;
 
 import com.google.common.eventbus.Subscribe;
-import com.vaadin.annotations.Theme;
-import com.vaadin.annotations.Title;
-import com.vaadin.annotations.Widgetset;
 import sample.vaadin.demo.dashboard.data.DataProvider;
 import sample.vaadin.demo.dashboard.data.dummy.DummyDataProvider;
 import sample.vaadin.demo.dashboard.domain.User;
@@ -16,15 +13,9 @@ import sample.vaadin.demo.dashboard.event.DashboardEvent.UserLoginRequestedEvent
 import sample.vaadin.demo.dashboard.event.DashboardEventBus;
 import sample.vaadin.demo.dashboard.view.LoginView;
 import sample.vaadin.demo.dashboard.view.MainView;
-import com.vaadin.server.Page;
-import com.vaadin.server.Page.BrowserWindowResizeEvent;
-import com.vaadin.server.Page.BrowserWindowResizeListener;
-import com.vaadin.server.Responsive;
-import com.vaadin.server.VaadinRequest;
-import com.vaadin.server.VaadinSession;
-import com.vaadin.ui.UI;
-import com.vaadin.ui.Window;
-import com.vaadin.ui.themes.ValoTheme;
+import com.vaadin.flow.server.VaadinRequest;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.dialog.Dialog;
 
 @Theme("dashboard")
 @Widgetset("com.vaadin.demo.dashboard.DashboardWidgetSet")
@@ -46,14 +37,14 @@ public final class DashboardUI extends UI {
         setLocale(Locale.US);
 
         DashboardEventBus.register(this);
-        Responsive.makeResponsive(this);
+        Responsive.makeResponsive(this);/* Auto-migration: Commented out. */
         addStyleName(ValoTheme.UI_WITH_MENU);
 
         updateContent();
 
         // Some views need to be aware of browser resize events so a
         // BrowserResizeEvent gets fired to the event bus on every occasion.
-        Page.getCurrent().addBrowserWindowResizeListener(
+        UI.getCurrent().getPage().addBrowserWindowResizeListener(
                 new BrowserWindowResizeListener() {
                     @Override
                     public void browserWindowResized(
@@ -101,7 +92,7 @@ public final class DashboardUI extends UI {
 
     @Subscribe
     public void closeOpenWindows(final CloseOpenWindowsEvent event) {
-        for (Window window : getWindows()) {
+        for (Dialog window : getWindows()) {
             window.close();
         }
     }

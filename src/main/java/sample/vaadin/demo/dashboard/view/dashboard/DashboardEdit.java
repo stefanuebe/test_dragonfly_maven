@@ -1,22 +1,23 @@
 package sample.vaadin.demo.dashboard.view.dashboard;
 
-import com.vaadin.event.ShortcutAction.KeyCode;
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Button.ClickEvent;
-import com.vaadin.ui.Button.ClickListener;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.TextField;
-import com.vaadin.ui.VerticalLayout;
-import com.vaadin.ui.Window;
-import com.vaadin.ui.themes.ValoTheme;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.featurepack.ui.Alignment;
+import com.vaadin.featurepack.util.V8Utils;
+import com.vaadin.flow.component.Component;
+import com.vaadin.featurepack.ui.VerticalLayout;
+import com.vaadin.featurepack.event.ShortcutAction;
+import com.vaadin.flow.component.Unit;
+import com.vaadin.featurepack.ui.HorizontalLayout;
+import com.vaadin.flow.component.ClickEvent;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.textfield.TextField;
 
 /**
  * Simple name editor Window.
  */
 @SuppressWarnings("serial")
-public class DashboardEdit extends Window {
+public class DashboardEdit extends Dialog {
 
     private final TextField nameField = new TextField("Name");
     private final DashboardEditListener listener;
@@ -26,7 +27,7 @@ public class DashboardEdit extends Window {
         this.listener = listener;
         setCaption("Edit Dashboard");
         setModal(true);
-        setClosable(false);
+        V8Utils.setClosable(this, false);
         setResizable(false);
         setWidth(300.0f, Unit.PIXELS);
 
@@ -42,8 +43,8 @@ public class DashboardEdit extends Window {
         nameField.addStyleName("caption-on-left");
         nameField.focus();
 
-        result.addComponent(nameField);
-        result.addComponent(buildFooter());
+        result.add(nameField);
+        result.add(buildFooter());
 
         return result;
     }
@@ -54,26 +55,26 @@ public class DashboardEdit extends Window {
         footer.setWidth(100.0f, Unit.PERCENTAGE);
 
         Button cancel = new Button("Cancel");
-        cancel.addClickListener(new ClickListener() {
+        cancel.addClickListener(new ComponentEventListener<ClickEvent<Button>>() {
             @Override
-            public void buttonClick(final ClickEvent event) {
+            public void buttonClick(final ClickEvent<Button> event) {
                 close();
             }
         });
-        cancel.setClickShortcut(KeyCode.ESCAPE, null);
+        cancel.setClickShortcut(ShortcutAction.KeyCode.ESCAPE, null);
 
         Button save = new Button("Save");
         save.addStyleName(ValoTheme.BUTTON_PRIMARY);
-        save.addClickListener(new ClickListener() {
+        save.addClickListener(new ComponentEventListener<ClickEvent<Button>>() {
             @Override
-            public void buttonClick(final ClickEvent event) {
+            public void buttonClick(final ClickEvent<Button> event) {
                 listener.dashboardNameEdited(nameField.getValue());
                 close();
             }
         });
-        save.setClickShortcut(KeyCode.ENTER, null);
+        save.setClickShortcut(ShortcutAction.KeyCode.ENTER, null);
 
-        footer.addComponents(cancel, save);
+        footer.add(cancel, save);
         footer.setExpandRatio(cancel, 1);
         footer.setComponentAlignment(cancel, Alignment.TOP_RIGHT);
         return footer;

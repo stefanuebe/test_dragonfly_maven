@@ -4,18 +4,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 import com.google.gwt.core.ext.typeinfo.JClassType;
-import com.vaadin.client.ui.button.ButtonConnector;
-import com.vaadin.client.ui.csslayout.CssLayoutConnector;
-import com.vaadin.client.ui.label.LabelConnector;
-import com.vaadin.client.ui.orderedlayout.HorizontalLayoutConnector;
-import com.vaadin.client.ui.orderedlayout.VerticalLayoutConnector;
-import com.vaadin.client.ui.panel.PanelConnector;
-import com.vaadin.client.ui.passwordfield.PasswordFieldConnector;
-import com.vaadin.client.ui.textfield.TextFieldConnector;
-import com.vaadin.client.ui.ui.UIConnector;
-import com.vaadin.client.ui.window.WindowConnector;
-import com.vaadin.server.widgetsetutils.ConnectorBundleLoaderFactory;
-import com.vaadin.shared.ui.Connect.LoadStyle;
 
 public final class OptimizedConnectorBundleLoaderFactory extends
         ConnectorBundleLoaderFactory {

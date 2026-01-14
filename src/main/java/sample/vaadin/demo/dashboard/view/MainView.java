@@ -1,9 +1,9 @@
 package sample.vaadin.demo.dashboard.view;
 
 import sample.vaadin.demo.dashboard.DashboardNavigator;
-import com.vaadin.ui.ComponentContainer;
-import com.vaadin.ui.CssLayout;
-import com.vaadin.ui.HorizontalLayout;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.featurepack.ui.HorizontalLayout;
+import com.vaadin.featurepack.ui.ComponentContainer;
 
 /*
  * Dashboard MainView is a simple HorizontalLayout that wraps the menu on the
@@ -17,12 +17,12 @@ public class MainView extends HorizontalLayout {
         addStyleName("mainview");
         setSpacing(false);
 
-        addComponent(new DashboardMenu());
+        add(new DashboardMenu());
 
-        ComponentContainer content = new CssLayout();
-        content.addStyleName("view-content");
+        ComponentContainer content = new Div();
+        content.addClassNames("view-content");
         content.setSizeFull();
-        addComponent(content);
+        add(content);
         setExpandRatio(content, 1.0f);
 
         new DashboardNavigator(content);

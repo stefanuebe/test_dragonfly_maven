@@ -11,9 +11,9 @@ import sample.vaadin.demo.dashboard.tb.pageobjects.TBLoginView;
 import sample.vaadin.demo.dashboard.tb.pageobjects.TBMainView;
 import sample.vaadin.demo.dashboard.tb.pageobjects.TBReportsView;
 import sample.vaadin.demo.dashboard.tb.pageobjects.TBTransactionsView;
-import com.vaadin.testbench.TestBenchTestCase;
+import com.vaadin.testbench.BrowserTestBase;
 
-public class TransactionsViewIT extends TestBenchTestCase {
+public class TransactionsViewIT extends BrowserTestBase {
 
     private TBLoginView loginView;
     private TBMainView mainView;

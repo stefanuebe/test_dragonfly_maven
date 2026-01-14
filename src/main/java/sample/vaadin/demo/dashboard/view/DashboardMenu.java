@@ -14,31 +14,22 @@ import sample.vaadin.demo.dashboard.event.DashboardEvent.ReportsCountUpdatedEven
 import sample.vaadin.demo.dashboard.event.DashboardEvent.TransactionReportEvent;
 import sample.vaadin.demo.dashboard.event.DashboardEvent.UserLoggedOutEvent;
 import sample.vaadin.demo.dashboard.event.DashboardEventBus;
-import com.vaadin.event.dd.DragAndDropEvent;
-import com.vaadin.event.dd.DropHandler;
-import com.vaadin.event.dd.acceptcriteria.AcceptCriterion;
-import com.vaadin.server.FontAwesome;
-import com.vaadin.server.ThemeResource;
-import com.vaadin.server.VaadinSession;
-import com.vaadin.shared.ui.ContentMode;
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Button.ClickEvent;
-import com.vaadin.ui.Button.ClickListener;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.CssLayout;
-import com.vaadin.ui.CustomComponent;
-import com.vaadin.ui.DragAndDropWrapper;
-import com.vaadin.ui.DragAndDropWrapper.DragStartMode;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.MenuBar;
-import com.vaadin.ui.MenuBar.Command;
-import com.vaadin.ui.MenuBar.MenuItem;
-import com.vaadin.ui.UI;
-import com.vaadin.ui.themes.ValoTheme;
-import com.vaadin.v7.ui.AbstractSelect.AcceptItem;
-import com.vaadin.v7.ui.Table;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.featurepack.ui.FMenuBar.MenuItem;
+import com.vaadin.featurepack.ui.Alignment;
+import com.vaadin.featurepack.ui.ValoTheme;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.ClickEvent;
+import com.vaadin.featurepack.ui.Table;
+import com.vaadin.featurepack.ui.FontAwesome;
+import com.vaadin.featurepack.ui.FMenuBar.Command;
+import com.vaadin.featurepack.ui.CustomComponent;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.featurepack.ui.FMenuBar;
+import com.vaadin.featurepack.ui.HorizontalLayout;
+import com.vaadin.flow.component.UI;
+import com.vaadin.featurepack.ui.Label;
 
 /**
  * A responsive menu component providing user information and the controls for
@@ -68,7 +59,7 @@ public final class DashboardMenu extends CustomComponent {
     }
 
     private Component buildContent() {
-        final CssLayout menuContent = new CssLayout();
+        final Div menuContent = new Div();
         menuContent.addStyleName("sidebar");
         menuContent.addStyleName(ValoTheme.MENU_PART);
         menuContent.addStyleName("no-vertical-drag-hints");
@@ -76,10 +67,10 @@ public final class DashboardMenu extends CustomComponent {
         menuContent.setWidth(null);
         menuContent.setHeight("100%");
 
-        menuContent.addComponent(buildTitle());
-        menuContent.addComponent(buildUserMenu());
-        menuContent.addComponent(buildToggleButton());
-        menuContent.addComponent(buildMenuItems());
+        menuContent.add(buildTitle());
+        menuContent.add(buildUserMenu());
+        menuContent.add(buildToggleButton());
+        menuContent.add(buildMenuItems());
 
         return menuContent;
     }
@@ -101,7 +92,7 @@ public final class DashboardMenu extends CustomComponent {
     }
 
     private Component buildUserMenu() {
-        final MenuBar settings = new MenuBar();
+        final FMenuBar settings = new FMenuBar();
         settings.addStyleName("user-menu");
         final User user = getCurrentUser();
         settingsItem = settings.addItem("",
@@ -130,14 +121,14 @@ public final class DashboardMenu extends CustomComponent {
     }
 
     private Component buildToggleButton() {
-        Button valoMenuToggleButton = new Button("Menu", new ClickListener() {
+        Button valoMenuToggleButton = new Button("Menu", new ComponentEventListener<ClickEvent<Button>>() {
             @Override
-            public void buttonClick(final ClickEvent event) {
+            public void buttonClick(final ClickEvent<Button> event) {
                 if (getCompositionRoot().getStyleName()
                         .contains(STYLE_VISIBLE)) {
                     getCompositionRoot().removeStyleName(STYLE_VISIBLE);
                 } else {
-                    getCompositionRoot().addStyleName(STYLE_VISIBLE);
+                    getCompositionRoot().addClassNames(STYLE_VISIBLE);
                 }
             }
         });
@@ -149,7 +140,7 @@ public final class DashboardMenu extends CustomComponent {
     }
 
     private Component buildMenuItems() {
-        CssLayout menuItemsLayout = new CssLayout();
+        Div menuItemsLayout = new Div();
         menuItemsLayout.addStyleName("valo-menuitems");
 
         for (final DashboardViewType view : DashboardViewType.values()) {
@@ -165,7 +156,7 @@ public final class DashboardMenu extends CustomComponent {
 
                     @Override
                     public void drop(final DragAndDropEvent event) {
-                        UI.getCurrent().getNavigator().navigateTo(
+                        UI.getCurrent().getNavigator().navigateTo(/* Auto-migration: TODO Navigator is not available anymore. Refactor to use Router instead. */
                                 DashboardViewType.REPORTS.getViewName());
                         Table table = (Table) event.getTransferable()
                                 .getSourceComponent();
@@ -195,7 +186,7 @@ public final class DashboardMenu extends CustomComponent {
                         reportsBadge);
             }
 
-            menuItemsLayout.addComponent(menuItemComponent);
+            menuItemsLayout.add(menuItemComponent);
         }
         return menuItemsLayout;
 
@@ -203,13 +194,13 @@ public final class DashboardMenu extends CustomComponent {
 
     private Component buildBadgeWrapper(final Component menuItemButton,
             final Component badgeLabel) {
-        CssLayout dashboardWrapper = new CssLayout(menuItemButton);
+        Div dashboardWrapper = new Div(menuItemButton);
         dashboardWrapper.addStyleName("badgewrapper");
         dashboardWrapper.addStyleName(ValoTheme.MENU_ITEM);
-        badgeLabel.addStyleName(ValoTheme.MENU_BADGE);
+        badgeLabel.addClassNames(ValoTheme.MENU_BADGE);
         badgeLabel.setWidthUndefined();
         badgeLabel.setVisible(false);
-        dashboardWrapper.addComponent(badgeLabel);
+        dashboardWrapper.add(badgeLabel);
         return dashboardWrapper;
     }
 
@@ -259,10 +250,10 @@ public final class DashboardMenu extends CustomComponent {
             setCaption(view.getViewName().substring(0, 1).toUpperCase()
                     + view.getViewName().substring(1));
             DashboardEventBus.register(this);
-            addClickListener(new ClickListener() {
+            addClickListener(new ComponentEventListener<ClickEvent<Button>>() {
                 @Override
-                public void buttonClick(final ClickEvent event) {
-                    UI.getCurrent().getNavigator()
+                public void buttonClick(final ClickEvent<Button> event) {
+                    UI.getCurrent().getNavigator()/* Auto-migration: TODO Navigator is not available anymore. Refactor to use Router instead. */
                             .navigateTo(view.getViewName());
                 }
             });

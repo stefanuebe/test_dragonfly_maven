@@ -3,15 +3,11 @@ package sample.vaadin.demo.dashboard.component;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.vaadin.addon.charts.Chart;
-import com.vaadin.addon.charts.model.ChartType;
-import com.vaadin.addon.charts.model.Credits;
-import com.vaadin.addon.charts.model.ListSeries;
-import com.vaadin.addon.charts.model.PlotOptionsBar;
-import com.vaadin.addon.charts.model.Series;
 import sample.vaadin.demo.dashboard.DashboardUI;
 import sample.vaadin.demo.dashboard.data.dummy.DummyDataGenerator;
 import sample.vaadin.demo.dashboard.domain.Movie;
+import com.vaadin.flow.component.charts.Chart;
+import com.vaadin.flow.component.charts.model.Series;
 
 @SuppressWarnings("serial")
 public class TopGrossingMoviesChart extends Chart {

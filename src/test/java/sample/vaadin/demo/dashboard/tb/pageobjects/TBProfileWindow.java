@@ -3,12 +3,9 @@ package sample.vaadin.demo.dashboard.tb.pageobjects;
 import org.openqa.selenium.WebDriver;
 
 import sample.vaadin.demo.dashboard.component.ProfilePreferencesWindow;
-import com.vaadin.testbench.TestBenchTestCase;
-import com.vaadin.testbench.elements.ButtonElement;
-import com.vaadin.testbench.elements.TextFieldElement;
-import com.vaadin.testbench.elements.WindowElement;
+import com.vaadin.testbench.BrowserTestBase;
 
-public class TBProfileWindow extends TestBenchTestCase {
+public class TBProfileWindow extends BrowserTestBase {
 
     private final WindowElement scope;
 

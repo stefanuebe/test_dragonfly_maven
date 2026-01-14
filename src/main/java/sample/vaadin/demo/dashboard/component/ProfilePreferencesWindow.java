@@ -2,44 +2,41 @@ package sample.vaadin.demo.dashboard.component;
 
 import java.util.Arrays;
 
-import com.vaadin.annotations.PropertyId;
 import sample.vaadin.demo.dashboard.domain.User;
 import sample.vaadin.demo.dashboard.event.DashboardEvent.CloseOpenWindowsEvent;
 import sample.vaadin.demo.dashboard.event.DashboardEvent.ProfileUpdatedEvent;
 import sample.vaadin.demo.dashboard.event.DashboardEventBus;
-import com.vaadin.event.ShortcutAction.KeyCode;
-import com.vaadin.server.FontAwesome;
-import com.vaadin.server.Page;
-import com.vaadin.server.Responsive;
-import com.vaadin.server.ThemeResource;
-import com.vaadin.server.UserError;
-import com.vaadin.shared.Position;
-import com.vaadin.shared.ui.MarginInfo;
-import com.vaadin.ui.Alignment;
-import com.vaadin.ui.Button;
-import com.vaadin.ui.Button.ClickEvent;
-import com.vaadin.ui.Button.ClickListener;
-import com.vaadin.ui.ComboBox;
-import com.vaadin.ui.Component;
-import com.vaadin.ui.FormLayout;
-import com.vaadin.ui.HorizontalLayout;
-import com.vaadin.ui.Image;
-import com.vaadin.ui.Label;
-import com.vaadin.ui.Notification;
-import com.vaadin.ui.Notification.Type;
-import com.vaadin.ui.RadioButtonGroup;
-import com.vaadin.ui.TabSheet;
-import com.vaadin.ui.TextArea;
-import com.vaadin.ui.TextField;
-import com.vaadin.ui.UI;
-import com.vaadin.ui.VerticalLayout;
-import com.vaadin.ui.Window;
-import com.vaadin.ui.themes.ValoTheme;
-import com.vaadin.v7.data.fieldgroup.BeanFieldGroup;
-import com.vaadin.v7.data.fieldgroup.FieldGroup.CommitException;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.featurepack.ui.Alignment;
+import com.vaadin.featurepack.ui.ValoTheme;
+import com.vaadin.flow.component.html.Image;
+import com.vaadin.featurepack.event.ShortcutAction;
+import com.vaadin.featurepack.ui.VerticalLayout;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.textfield.TextArea;
+import com.vaadin.flow.component.tabs.Tab;
+import com.vaadin.flow.component.radiobutton.RadioButtonGroup;
+import com.vaadin.featurepack.ui.MarginInfo;
+import com.vaadin.featurepack.data.fieldgroup.BeanFieldGroup;
+import com.vaadin.featurepack.ui.FormLayout;
+import com.vaadin.featurepack.util.V8Utils;
+import com.vaadin.flow.component.Unit;
+import com.vaadin.featurepack.ui.FTabSheet;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.featurepack.ui.Label;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.featurepack.data.fieldgroup.FieldGroup.CommitException;
+import com.vaadin.featurepack.data.fieldgroup.FieldGroup;
+import com.vaadin.flow.component.ClickEvent;
+import com.vaadin.featurepack.ui.FontAwesome;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.featurepack.ui.HorizontalLayout;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.featurepack.server.UserError;
 
 @SuppressWarnings("serial")
-public class ProfilePreferencesWindow extends Window {
+public class ProfilePreferencesWindow extends Dialog {
 
     public static final String ID = "profilepreferenceswindow";
 
@@ -56,7 +53,7 @@ public class ProfilePreferencesWindow extends Window {
     @PropertyId("lastName")
     private TextField lastNameField;
     @PropertyId("title")
-    private ComboBox<String> titleField;
+    private com.vaadin.modernization.component.Vaadin8ComboBox<String> titleField;
     @PropertyId("male")
     private RadioButtonGroup<Boolean> sexField;
     @PropertyId("email")
@@ -76,12 +73,12 @@ public class ProfilePreferencesWindow extends Window {
             final boolean preferencesTabOpen) {
         addStyleName("profile-window");
         setId(ID);
-        Responsive.makeResponsive(this);
+        Responsive.makeResponsive(this);/* Auto-migration: Commented out. */
 
         setModal(true);
-        setCloseShortcut(KeyCode.ESCAPE, null);
+        setCloseShortcut(ShortcutAction.KeyCode.ESCAPE, null);
         setResizable(false);
-        setClosable(false);
+        V8Utils.setClosable(this, false);
         setHeight(90.0f, Unit.PERCENTAGE);
 
         VerticalLayout content = new VerticalLayout();
@@ -90,22 +87,22 @@ public class ProfilePreferencesWindow extends Window {
         content.setSpacing(false);
         setContent(content);
 
-        TabSheet detailsWrapper = new TabSheet();
+        FTabSheet detailsWrapper = new FTabSheet();
         detailsWrapper.setSizeFull();
         detailsWrapper.addStyleName(ValoTheme.TABSHEET_PADDED_TABBAR);
         detailsWrapper.addStyleName(ValoTheme.TABSHEET_ICONS_ON_TOP);
         detailsWrapper.addStyleName(ValoTheme.TABSHEET_CENTERED_TABS);
-        content.addComponent(detailsWrapper);
+        content.add(detailsWrapper);
         content.setExpandRatio(detailsWrapper, 1f);
 
-        detailsWrapper.addComponent(buildProfileTab());
-        detailsWrapper.addComponent(buildPreferencesTab());
+        detailsWrapper.add(new Tab("AUTO MIGRATION: default tab name"), buildProfileTab());
+        detailsWrapper.add(new Tab("AUTO MIGRATION: default tab name"), buildPreferencesTab());
 
         if (preferencesTabOpen) {
-            detailsWrapper.setSelectedTab(1);
+            detailsWrapper.setSelectedIndex(1);
         }
 
-        content.addComponent(buildFooter());
+        content.add(buildFooter());
 
         fieldGroup = new BeanFieldGroup<User>(User.class);
         fieldGroup.bindMemberFields(this);
@@ -123,7 +120,7 @@ public class ProfilePreferencesWindow extends Window {
         Label message = new Label("Not implemented in this demo");
         message.setSizeUndefined();
         message.addStyleName(ValoTheme.LABEL_LIGHT);
-        root.addComponent(message);
+        root.add(message);
         root.setComponentAlignment(message, Alignment.MIDDLE_CENTER);
 
         return root;
@@ -143,80 +140,80 @@ public class ProfilePreferencesWindow extends Window {
         Image profilePic = new Image(null,
                 new ThemeResource("img/profile-pic-300px.jpg"));
         profilePic.setWidth(100.0f, Unit.PIXELS);
-        pic.addComponent(profilePic);
+        pic.add(profilePic);
 
-        Button upload = new Button("Change…", new ClickListener() {
+        Button upload = new Button("Change…", new ComponentEventListener<ClickEvent<Button>>() {
             @Override
-            public void buttonClick(ClickEvent event) {
+            public void buttonClick(ClickEvent<Button> event) {
                 Notification.show("Not implemented in this demo");
             }
         });
         upload.addStyleName(ValoTheme.BUTTON_TINY);
-        pic.addComponent(upload);
+        pic.add(upload);
 
-        root.addComponent(pic);
+        root.add(pic);
 
         FormLayout details = new FormLayout();
         details.addStyleName(ValoTheme.FORMLAYOUT_LIGHT);
-        root.addComponent(details);
+        root.add(details);
         root.setExpandRatio(details, 1);
 
         firstNameField = new TextField("First Name");
-        details.addComponent(firstNameField);
+        details.add(firstNameField);
         lastNameField = new TextField("Last Name");
-        details.addComponent(lastNameField);
+        details.add(lastNameField);
 
-        titleField = new ComboBox<>("Title",
+        titleField = new com.vaadin.modernization.component.Vaadin8ComboBox<>("Title",
                 Arrays.asList("Mr.", "Mrs.", "Ms."));
         titleField.setPlaceholder("Please specify");
-        details.addComponent(titleField);
+        details.add(titleField);
 
         sexField = new RadioButtonGroup<>("Sex", Arrays.asList(true, false));
         sexField.setItemCaptionGenerator(item -> item ? "Male" : "Female");
         sexField.addStyleName("horizontal");
-        details.addComponent(sexField);
+        details.add(sexField);
 
         Label section = new Label("Contact Info");
         section.addStyleName(ValoTheme.LABEL_H4);
         section.addStyleName(ValoTheme.LABEL_COLORED);
-        details.addComponent(section);
+        details.add(section);
 
         emailField = new TextField("Email");
         emailField.setWidth("100%");
         emailField.setRequiredIndicatorVisible(true);
         // TODO add validation that not empty, use binder
-        details.addComponent(emailField);
+        details.add(emailField);
 
         locationField = new TextField("Location");
         locationField.setWidth("100%");
         locationField
                 .setComponentError(new UserError("This address doesn't exist"));
-        details.addComponent(locationField);
+        details.add(locationField);
 
         phoneField = new TextField("Phone");
         phoneField.setWidth("100%");
-        details.addComponent(phoneField);
+        details.add(phoneField);
 
         newsletterField = new OptionalSelect<Integer>();
         newsletterField.addOption(0, "Daily");
         newsletterField.addOption(1, "Weekly");
         newsletterField.addOption(2, "Monthly");
-        details.addComponent(newsletterField);
+        details.add(newsletterField);
 
         section = new Label("Additional Info");
         section.addStyleName(ValoTheme.LABEL_H4);
         section.addStyleName(ValoTheme.LABEL_COLORED);
-        details.addComponent(section);
+        details.add(section);
 
         websiteField = new TextField("Website");
         websiteField.setPlaceholder("http://");
         websiteField.setWidth("100%");
-        details.addComponent(websiteField);
+        details.add(websiteField);
 
         bioField = new TextArea("Bio");
         bioField.setWidth("100%");
         bioField.setRows(4);
-        details.addComponent(bioField);
+        details.add(bioField);
 
         return root;
     }
@@ -229,9 +226,9 @@ public class ProfilePreferencesWindow extends Window {
 
         Button ok = new Button("OK");
         ok.addStyleName(ValoTheme.BUTTON_PRIMARY);
-        ok.addClickListener(new ClickListener() {
+        ok.addClickListener(new ComponentEventListener<ClickEvent<Button>>() {
             @Override
-            public void buttonClick(ClickEvent event) {
+            public void buttonClick(ClickEvent<Button> event) {
                 try {
                     fieldGroup.commit();
                     // Updated user should also be persisted to database. But
@@ -242,7 +239,7 @@ public class ProfilePreferencesWindow extends Window {
                     success.setDelayMsec(2000);
                     success.setStyleName("bar success small");
                     success.setPosition(Position.BOTTOM_CENTER);
-                    success.show(Page.getCurrent());
+                    success.show(UI.getCurrent().getPage());
 
                     DashboardEventBus.post(new ProfileUpdatedEvent());
                     close();
@@ -262,7 +259,7 @@ public class ProfilePreferencesWindow extends Window {
     public static void open(final User user,
             final boolean preferencesTabActive) {
         DashboardEventBus.post(new CloseOpenWindowsEvent());
-        Window w = new ProfilePreferencesWindow(user, preferencesTabActive);
+        Dialog w = new ProfilePreferencesWindow(user, preferencesTabActive);
         UI.getCurrent().addWindow(w);
         w.focus();
     }

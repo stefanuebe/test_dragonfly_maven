@@ -8,13 +8,9 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import sample.vaadin.demo.dashboard.view.DashboardMenu;
-import com.vaadin.testbench.TestBenchTestCase;
-import com.vaadin.testbench.elements.ButtonElement;
-import com.vaadin.testbench.elements.CustomComponentElement;
-import com.vaadin.testbench.elements.LabelElement;
-import com.vaadin.testbench.elements.MenuBarElement;
+import com.vaadin.testbench.BrowserTestBase;
 
-public class TBMainView extends TestBenchTestCase {
+public class TBMainView extends BrowserTestBase {
 
     public TBMainView(WebDriver driver) {
         setDriver(driver);

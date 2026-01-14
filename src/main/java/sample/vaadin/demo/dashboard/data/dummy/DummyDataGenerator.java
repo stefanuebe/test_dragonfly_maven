@@ -3,9 +3,9 @@ package sample.vaadin.demo.dashboard.data.dummy;
 import java.util.Arrays;
 import java.util.Collection;
 
-import com.vaadin.addon.charts.model.style.Color;
-import com.vaadin.addon.charts.model.style.SolidColor;
 import sample.vaadin.demo.dashboard.domain.DashboardNotification;
+import com.vaadin.flow.component.charts.model.style.Color;
+import com.vaadin.flow.component.charts.model.style.SolidColor;
 
 public abstract class DummyDataGenerator {
 
