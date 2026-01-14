@@ -14,3 +14,5 @@ rebel.xml
 .idea/
 
 /src/main/frontend/generated/
+*.log
+*.csv
