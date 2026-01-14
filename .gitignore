@@ -13,3 +13,4 @@ rebel.xml
 *.iml
 .idea/
 
+/src/main/frontend/generated/
